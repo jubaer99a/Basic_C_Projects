@@ -15,10 +15,11 @@
 int main(void){
     
     int choice;
+    int program_running = 1;
 
     printf("============ MATRIX PROJECT ============\n");
 
-    while(1){
+    while(program_running){
         printf("\n");
         printf("1. Matrix Addition\n2. Matrix Subtraction\n3. Transpose Matrix\n4. Principal Diagonal\n5. Matrix Trace\n6. Secondary Trace\n7. Exit\n");
 
@@ -38,6 +39,16 @@ int main(void){
                     scanf("%d", &row);
                     printf("Column Count: ");
                     scanf("%d", &col);
+
+                    if(row < 1 || col < 1){
+                        printf("[ Error: The minimum size of row or column is 1 ]\n");
+                        break;
+                    }
+
+                    if(row == 1 && col == 1){
+                        printf("[ Error: Both row and column can't be 1 at the same time ]\n");
+                        break;
+                    }
 
                     if(row != col){
                         printf("\n[ Error: Row and column count must be same size ]\n");
@@ -107,6 +118,16 @@ int main(void){
                     printf("Column Count: ");
                     scanf("%d", &col);
 
+                    if(row < 1 || col < 1){
+                        printf("[ Error: The minimum size of row or column is 1 ]\n");
+                        break;
+                    }
+
+                    if(row == 1 && col == 1){
+                        printf("[ Error: Both row and column can't be 1 at the same time ]\n");
+                        break;
+                    }
+
                     if(row != col){
                         printf("\n[ Error: Row and column count must be same size ]\n");
                         break;
@@ -175,10 +196,25 @@ int main(void){
                     printf("Column Count: ");
                     scanf("%d", &col);
 
+                    if(row < 1 || col < 1){
+                        printf("[ Error: The minimum size of row or column is 1 ]\n");
+                        break;
+                    }
+
+                    if(row == 1 && col == 1){
+                        printf("[ Error: Both row and column can't be 1 at the same time ]\n");
+                        break;
+                    }
+
+                    if(row == 1 && col == 1){
+                        printf("[ Error: Both row and column can't be 1 at the same time ]\n");
+                        break;
+                    }
+
                     int mat[row][col];
                     int trans[col][row];
 
-                    printf("Define The Matrix Element By Element: \n");
+                    printf("Define The Matrix, Element By Element: \n");
                     
                     for(int i = 0; i < row; i++){
                         for(int j = 0; j < col; j++){
@@ -203,7 +239,7 @@ int main(void){
                             trans[i][j] = mat[j][i];
                         }
                     }
-
+                    
                     printf("Transpose Matrix: \n");
 
                     for(int i = 0; i < col; i++){
@@ -219,7 +255,10 @@ int main(void){
             case 4:
                 // Principal Diagonal
                 
+                
                 {
+                    printf("---------- Principal Diagonal ----------\n");
+
                     int row, col;
                     printf("Row Count: ");
                     scanf("%d", &row);
@@ -227,10 +266,15 @@ int main(void){
                     printf("Column Count: ");
                     scanf("%d", &col);
 
+                    if(row == 1 && col == 1){
+                        printf("[ Error: Both row and column can't be 1 at the same time ]\n");
+                        break;
+                    }
+
                     if(row < 1 || col < 1){
-                        printf("[ Error: The minimum size of row and column is 1 ]");
+                        printf("[ Error: The minimum size of row or column is 1 ]\n");
                     }else if(row != col){
-                        printf("[ Error: Row and column count must be same ]");
+                        printf("[ Error: Row and column count must be same ]\n");
                     }else{
 
                         int mat[row][col];
@@ -256,16 +300,132 @@ int main(void){
                         for(int i = 0; i < col; i++){
                             pd *= mat[i][i];
                         }
-
+                        printf("\n");
                         printf("Principal Diagonal: %d\n", pd);
-
-
-
                     }
             }
             break;
+        
+        case 5:
+            // Trace
+            {
+                printf("---------- Matrix Trace ----------\n");
 
-                 
+                int row, col;
+                    printf("Row Count: ");
+                    scanf("%d", &row);
+
+                    printf("Column Count: ");
+                    scanf("%d", &col);
+
+                    if(row == 1 && col == 1){
+                        printf("[ Error: Both row and column can't be 1 at the same time ]\n");
+                        break;
+                    }
+
+                    if(row < 1 || col < 1){
+                        printf("[ Error: The minimum size of row or column is 1 ]\n");
+                    }else if(row != col){
+                        printf("[ Error: Row and column count must be same ]\n");
+                    }else{
+
+                        int mat[row][col];
+                        int trace = 0;
+
+                        printf("Define The Matrix, Element By Element: \n");
+
+                        for(int i = 0; i < row; i++){
+                            for(int j = 0; j < col; j++){
+                                printf("[%d][%d]: ", i, j);
+                                scanf("%d", &mat[i][j]);
+                            }
+                        }
+
+                        printf("Matrix: \n");
+                        for(int i = 0; i < row; i++){
+                            for(int j = 0; j < col; j++){
+                                printf("%3d", mat[i][j]);
+                            }
+                            printf("\n");
+                        }
+
+                        for(int i = 0; i < col; i++){
+                            trace += mat[i][i];
+                        }
+                        printf("\n");
+                        printf("Trace: %d\n", trace);
+                    }
+
+            }
+            break;
+
+        case 6:
+            // Secondary Trace
+
+            {
+                printf("-------- Secondary Trace --------");
+
+                int row, col;
+                    printf("Row Count: ");
+                    scanf("%d", &row);
+
+                    printf("Column Count: ");
+                    scanf("%d", &col);
+
+                    if(row == 1 && col == 1){
+                        printf("[ Error: Both row and column can't be 1 at the same time ]\n");
+                        break;
+                    }
+
+                    if(row < 1 || col < 1){
+                        printf("[ Error: The minimum size of row or column is 1 ]\n");
+                    }else if(row != col){
+                        printf("[ Error: Row and column count must be same ]\n");
+                    }else{
+
+                        int mat[row][col];
+                        int sec_trace = 0;
+
+                        printf("Define The Matrix, Element By Element: \n");
+
+                        for(int i = 0; i < row; i++){
+                            for(int j = 0; j < col; j++){
+                                printf("[%d][%d]: ", i, j);
+                                scanf("%d", &mat[i][j]);
+                            }
+                        }
+
+                        printf("Matrix: \n");
+                        for(int i = 0; i < row; i++){
+                            for(int j = 0; j < col; j++){
+                                printf("%3d", mat[i][j]);
+                            }
+                            printf("\n");
+                        }
+
+                        for(int i = 0; i < row; i++){
+                            sec_trace += mat[i][col - i - 1];
+                        }
+
+                        printf("\n");
+                        printf("Secondary Trace: %d", sec_trace);
+
+                        
+                    }
+
+            }
+            break;
+        
+        case 7:
+            printf("\n");
+            printf("Program Shut Down.\n");
+            program_running = 0;
+            break;
+
+        default:
+            printf("\n");
+            printf("[ Error: Invalid Choice ]\n");
+                  
         }
 
     }
