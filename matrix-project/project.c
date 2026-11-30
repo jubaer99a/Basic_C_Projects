@@ -3,11 +3,13 @@
 
 /* 
     Features:
-    1/ Matrix addition and subtraction
-    2/ Transpose Matrix
-    3/ Principal Diagonal
-    4/ Trace
-    5/ Secondary Trace
+    1/ Matrix Addition
+    2/ Matrix Subtraction
+    3/ Matrix Multiplication
+    4/ Transpose Matrix
+    5/ Principal Diagonal
+    6/ Trace
+    7/ Secondary Trace
 */
 
 #include <stdio.h>
@@ -21,7 +23,7 @@ int main(void){
 
     while(program_running){
         printf("\n");
-        printf("1. Matrix Addition\n2. Matrix Subtraction\n3. Transpose Matrix\n4. Principal Diagonal\n5. Matrix Trace\n6. Secondary Trace\n7. Exit\n");
+        printf("1. Matrix Addition\n2. Matrix Subtraction\n3. Matrix Multiplication\n4. Transpose Matrix\n5. Principal Diagonal\n6. Matrix Trace\n7. Secondary Trace\n8. Exit\n");
 
         printf("\n");
         printf("Choose An Option: ");
@@ -186,6 +188,120 @@ int main(void){
                 break;
 
             case 3:
+                // Matrix Multiplication
+
+                {
+                    printf("-------- Matrix Multiplication --------\n");
+                    int rows1, cols1, rows2, cols2;
+
+                    printf("First Matrix Rows: ");
+                    scanf("%d", &rows1);
+                    printf("First Matrix Columns: ");
+                    scanf("%d", &cols1);
+
+                    if(rows1 < 0 || cols1 < 0){
+                        printf("[ Error: Kindly Enter Valid Row Or Column Count ]\n");
+                        break;
+                    }
+
+                    if(rows1 == 1 || cols1 == 1){
+                        printf("[ Error: Row And Column Count Can't Be 1 At The Same Time]\n");
+                        break;
+                    }
+
+                    int matA[rows1][cols1];
+
+                    printf("Define The First Matrix, Element By Element: \n");
+
+                    for(int i = 0; i < rows1; i++){
+                        for(int j = 0; j < cols1; j++){
+                            printf("[%d][%d]: ", i , j);
+                            scanf("%d", &matA[i][j]);
+                        }
+                    }
+
+                    printf("First Matrix: \n");
+
+                    for(int i = 0; i < rows1; i++){
+                        for(int j = 0; j < cols1; j++){
+                            printf("%3d", matA[i][j]);
+                        }
+                        printf("\n");
+                    }
+
+                    printf("\n");
+
+                    printf("Second Matrix Rows: ");
+                    scanf("%d", &rows2);
+
+                    printf("Second Matrix Cols: ");
+                    scanf("%d", &cols2);
+
+                    if(rows2 < 0 || cols2 < 0){
+                        printf("[ Error: Kindly Enter Valid Row Or Column Count ]\n");
+                        break;
+                    }
+
+                    if(rows2 == 1 || cols2 == 1){
+                        printf("[ Error: Row And Column Count Can't Be 1 At The Same Time ]\n");
+                        break;
+                    }
+
+                    if(cols1 != rows2){
+                        printf("[ Error: Matrix Multiplication Not Possible ]\n");
+                        break;
+                    }
+
+                    int matB[rows2][cols2];
+
+                    printf("Define The Second Matrix, Element By Element: \n");
+
+                    for(int i = 0; i < rows2; i++){
+                        for(int j = 0; j < cols2; j++){
+                            printf("[%d][%d]: ", i, j);
+                            scanf("%d", &matB[i][j]);
+                        }
+                    }
+
+                    printf("Second Matrix: \n");
+
+                    for(int i = 0; i < rows2; i++){
+                        for(int j = 0; j < cols2; j++){
+                            printf("%3d", matB[i][j]);
+                        }
+                        printf("\n");
+                    }
+
+                    printf("\n");
+
+                    int result[rows1][cols2];
+
+
+                    for(int i = 0; i < rows1; i++){
+                        for(int j = 0; j < cols2; j++){
+                            int mot = 1;
+                            for(int k = 0; k < rows2; k++){
+                                mot *= matA[i][k] + matB[k][j];
+                            }
+                            
+                            result[i][j] = mot;
+                        }
+                    }
+
+                    printf("Multiplication Result: \n");
+
+                    for(int i = 0; i < rows1; i++){
+                        for(int j = 0; j < cols2; j++){
+                            printf("%5d", result[i][j]);
+                        }
+                        printf("\n");
+                    }
+
+
+                }   
+                break;
+
+            case 4:
                 // Transpose matrix
                 {
                     
@@ -252,7 +368,7 @@ int main(void){
                 }
                 break;
             
-            case 4:
+            case 5:
                 // Principal Diagonal
                 
                 
@@ -306,7 +422,7 @@ int main(void){
             }
             break;
         
-        case 5:
+        case 6:
             // Trace
             {
                 printf("---------- Matrix Trace ----------\n");
@@ -359,7 +475,7 @@ int main(void){
             }
             break;
 
-        case 6:
+        case 7:
             // Secondary Trace
 
             {
@@ -416,7 +532,7 @@ int main(void){
             }
             break;
         
-        case 7:
+        case 8:
             printf("\n");
             printf("Program Shut Down.\n");
             program_running = 0;
