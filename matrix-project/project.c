@@ -14,6 +14,26 @@
 
 #include <stdio.h>
 
+
+void define_matrix(int mat[], int n, int c){
+
+    for(int i = 0; i < n; i++){
+            printf("[%d][%d]: ", i / c , i % c);
+            scanf("%d", &mat[i]);
+    }
+}
+
+void show_matrix(int mat[], int n, int c){
+
+    for(int i = 0; i < n; i++){
+        if(i != 0 && i % c == 0) printf("\n");
+        printf("%5d", mat[i]);
+        
+    }
+    printf("\n");
+}
+
+
 int main(void){
     
     int choice;
@@ -62,40 +82,19 @@ int main(void){
 
                     printf("Enter The First Matrix Element By Element: \n");
 
-                    for(int i = 0; i < row; i++){
-                        for(int j = 0; j < col; j++){
-                            printf("[%d][%d]: ", i, j);
-                            scanf("%d", &mat1[i][j]);
-                        }
-                    }
+                    define_matrix(mat1, row * col, col);
 
                     printf("First Matrix: \n");
 
-                    for(int i = 0; i < row; i++){
-                        for(int j = 0; j < col; j++){
-                            printf("%3d ", mat1[i][j]);
-                        }
-                        printf("\n");
-                    }
+                    show_matrix(mat1, row * col, col);
 
-                     printf("Enter The Second Matrix Element By Element: \n");
+                    printf("Enter The Second Matrix Element By Element: \n");
 
-                    for(int i = 0; i < row; i++){
-                        for(int j = 0; j < col; j++){
-                            printf("[%d][%d]: ", i, j);
-                            scanf("%d", &mat2[i][j]);
-                        }
-                    }
+                    define_matrix(mat2, row * col, col);
 
                     printf("Second Matrix: \n");
 
-                    for(int i = 0; i < row; i++){
-                        for(int j = 0; j < col; j++){
-                            printf("%3d ", mat2[i][j]);
-                        }
-                        printf("\n");
-                    }
-
+                    show_matrix(mat2, row * col, col);
 
                     printf("Matrix Addition: \n");
 
@@ -140,40 +139,19 @@ int main(void){
 
                     printf("Enter The First Matrix Element By Element: \n");
 
-                    for(int i = 0; i < row; i++){
-                        for(int j = 0; j < col; j++){
-                            printf("[%d][%d]: ", i, j);
-                            scanf("%d", &mat1[i][j]);
-                        }
-                    }
+                    define_matrix(mat1, row * col, col);
 
                     printf("First Matrix: \n");
 
-                    for(int i = 0; i < row; i++){
-                        for(int j = 0; j < col; j++){
-                            printf("%3d ", mat1[i][j]);
-                        }
-                        printf("\n");
-                    }
+                    show_matrix(mat1, row * col, col);
 
                     printf("Enter The Second Matrix Element By Element: \n");
 
-                    for(int i = 0; i < row; i++){
-                        for(int j = 0; j < col; j++){
-                            printf("[%d][%d]: ", i, j);
-                            scanf("%d", &mat2[i][j]);
-                        }
-                    }
+                    define_matrix(mat2, row * col, col);
 
                     printf("Second Matrix: \n");
 
-                    for(int i = 0; i < row; i++){
-                        for(int j = 0; j < col; j++){
-                            printf("%3d ", mat2[i][j]);
-                        }
-                        printf("\n");
-                    }
-
+                    show_matrix(mat2, row * col, col);
 
                     printf("Matrix Subtraction: \n");
 
@@ -213,21 +191,11 @@ int main(void){
 
                     printf("Define The First Matrix, Element By Element: \n");
 
-                    for(int i = 0; i < rows1; i++){
-                        for(int j = 0; j < cols1; j++){
-                            printf("[%d][%d]: ", i , j);
-                            scanf("%d", &matA[i][j]);
-                        }
-                    }
+                    define_matrix(matA, rows1 * cols1, cols1);
 
                     printf("First Matrix: \n");
 
-                    for(int i = 0; i < rows1; i++){
-                        for(int j = 0; j < cols1; j++){
-                            printf("%3d", matA[i][j]);
-                        }
-                        printf("\n");
-                    }
+                    show_matrix(matA, rows1 * cols1, cols1);
 
                     printf("\n");
 
@@ -256,26 +224,15 @@ int main(void){
 
                     printf("Define The Second Matrix, Element By Element: \n");
 
-                    for(int i = 0; i < rows2; i++){
-                        for(int j = 0; j < cols2; j++){
-                            printf("[%d][%d]: ", i, j);
-                            scanf("%d", &matB[i][j]);
-                        }
-                    }
+                    define_matrix(matB, rows2 * cols2, cols2);
 
                     printf("Second Matrix: \n");
 
-                    for(int i = 0; i < rows2; i++){
-                        for(int j = 0; j < cols2; j++){
-                            printf("%3d", matB[i][j]);
-                        }
-                        printf("\n");
-                    }
+                    show_matrix(matB, rows2 * cols2, cols2);
 
                     printf("\n");
 
                     int result[rows1][cols2];
-
 
                     for(int i = 0; i < rows1; i++){
                         for(int j = 0; j < cols2; j++){
@@ -332,21 +289,11 @@ int main(void){
 
                     printf("Define The Matrix, Element By Element: \n");
                     
-                    for(int i = 0; i < row; i++){
-                        for(int j = 0; j < col; j++){
-                            printf("[%d][%d]: ", i, j);
-                            scanf("%d", &mat[i][j]);
-                        }
-                    }
+                    define_matrix(mat, row * col, col);
 
                     printf("Main Matrix: \n");
 
-                    for(int i = 0; i < row; i++){
-                        for(int j = 0; j < col; j++){
-                            printf("%3d", mat[i][j]);
-                        }
-                        printf("\n");
-                    }
+                    show_matrix(mat, row * col, col);
 
                     // transpose
 
@@ -358,12 +305,7 @@ int main(void){
                     
                     printf("Transpose Matrix: \n");
 
-                    for(int i = 0; i < col; i++){
-                        for(int j = 0; j < row; j++){
-                            printf("%3d", trans[i][j]);
-                        }
-                        printf("\n");
-                    }
+                    show_matrix(trans, row * col, row);
 
                 }
                 break;
@@ -398,20 +340,11 @@ int main(void){
 
                         printf("Define The Matrix, Element By Element: \n");
 
-                        for(int i = 0; i < row; i++){
-                            for(int j = 0; j < col; j++){
-                                printf("[%d][%d]: ", i, j);
-                                scanf("%d", &mat[i][j]);
-                            }
-                        }
+                        define_matrix(mat, row * col, col);
 
                         printf("Matrix: \n");
-                        for(int i = 0; i < row; i++){
-                            for(int j = 0; j < col; j++){
-                                printf("%3d", mat[i][j]);
-                            }
-                            printf("\n");
-                        }
+                        
+                        show_matrix(mat, row * col, col);
 
                         for(int i = 0; i < col; i++){
                             pd *= mat[i][i];
@@ -450,20 +383,11 @@ int main(void){
 
                         printf("Define The Matrix, Element By Element: \n");
 
-                        for(int i = 0; i < row; i++){
-                            for(int j = 0; j < col; j++){
-                                printf("[%d][%d]: ", i, j);
-                                scanf("%d", &mat[i][j]);
-                            }
-                        }
+                        define_matrix(mat, row * col, col);
 
                         printf("Matrix: \n");
-                        for(int i = 0; i < row; i++){
-                            for(int j = 0; j < col; j++){
-                                printf("%3d", mat[i][j]);
-                            }
-                            printf("\n");
-                        }
+                        
+                        show_matrix(mat, row * col, col);
 
                         for(int i = 0; i < col; i++){
                             trace += mat[i][i];
@@ -504,20 +428,11 @@ int main(void){
 
                         printf("Define The Matrix, Element By Element: \n");
 
-                        for(int i = 0; i < row; i++){
-                            for(int j = 0; j < col; j++){
-                                printf("[%d][%d]: ", i, j);
-                                scanf("%d", &mat[i][j]);
-                            }
-                        }
+                        define_matrix(mat, row * col, col);
 
                         printf("Matrix: \n");
-                        for(int i = 0; i < row; i++){
-                            for(int j = 0; j < col; j++){
-                                printf("%3d", mat[i][j]);
-                            }
-                            printf("\n");
-                        }
+                        
+                        show_matrix(mat, row * col, col);
 
                         for(int i = 0; i < row; i++){
                             sec_trace += mat[i][col - i - 1];
@@ -526,7 +441,6 @@ int main(void){
                         printf("\n");
                         printf("Secondary Trace: %d", sec_trace);
 
-                        
                     }
 
             }
