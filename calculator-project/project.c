@@ -2,6 +2,7 @@
 // Calculator Project 📟
 
 #include <stdio.h>
+#include <string.h>
 
 void header(void);
 void show_help(void);
@@ -10,6 +11,7 @@ float power(int a, int b);
 float facto(int a);
 void check_prime(int a);
 float square_root(float a);
+void add_history(float *hi, float ans);
 
 int main(void){
 
@@ -22,11 +24,13 @@ int main(void){
     int thik = 1;
     int is_quit = 0;
 
+    float history[5]; 
+
     while(1){
         printf("\n");
         printf(">> ");
         
-        while(scanf("%f %c %f", &a, &op, &b) != 3){
+        while(scanf(" %f %c %f", &a, &op, &b) != 3){
 
             // Cleaning up the buffer
             while(getchar() != '\n' && getchar() != EOF) {};
@@ -35,19 +39,20 @@ int main(void){
                 printf("\n'h' -> help | 'q' -> quit | '!' -> ans | 'a' -> calculate with previous ans | 'b' -> back | 'hi' -> history of last 5 calculations\n");
                 printf("\n");
 
-                char opt;
+                char opt[2] = {};
+
                 printf("> ");
-                scanf(" %c", &opt);
+                scanf("%s", opt);
                 
-                if(opt == 'h'){
+                if(strcmp("h", opt) == 0){
                     show_help();
                 }
-                else if(opt == 'q'){
-                    printf("Calculator closed.\n");
+                else if(strcmp("q", opt) == 0){
+                    printf("-- Calculator closed.\n");
                     is_quit = 1;
                     break;
                 }
-                else if(opt == '!'){
+                else if(strcmp("!", opt) == 0){
                     if(hasAns){
                         printf("Previous valid answer: %.2f\n", ans);
                     }
@@ -56,10 +61,10 @@ int main(void){
                     }
                     
                 }
-                else if(opt == 'b'){
+                else if(strcmp("b", opt) == 0){
                     break;
                 }
-                else if(opt == 'a'){
+                else if(strcmp("a", opt) == 0){
                     char optt;
                     float b;
 
@@ -78,9 +83,18 @@ int main(void){
 
                         if(thik){
                             printf("  = %.2f\n", ans);
+                            add_history(history, ans);
                         }
                     }
 
+
+                }
+                else if(strcmp("hi", opt) == 0){
+                    printf("-- Last 5 calculations: \n");
+
+                    for(int i = 0; i < 5; i++){
+                        printf("- %.2f\n", history[i]);
+                    }
 
                 }
                 else{
@@ -109,6 +123,7 @@ int main(void){
         if(thik){
             printf(" = %.2f\n", ans);
             hasAns = 1;
+            add_history(history, (float)ans);
         }
 
     }
@@ -298,4 +313,13 @@ float square_root(float a){
 
     return vag;
 
+}
+
+void add_history(float *hi, float ans){
+
+    for(int i = 4; i >= 1; i--){
+        hi[i] = hi[i - 1];
+    }
+
+    hi[0] = ans;
 }
